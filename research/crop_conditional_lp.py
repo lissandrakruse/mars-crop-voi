@@ -1,5 +1,5 @@
 """Independent Crop conditional analysis; terrestrial records, not cultivation outcomes."""
-import csv, math
+import csv, math, time
 from pathlib import Path
 from collections import Counter
 from scipy.optimize import linprog
@@ -38,10 +38,13 @@ def analyze(crop, windows, method='highs'):
     if not base: return {'n':n,'base':0,'both':0,'conditional':None,'bounds':None}
     eq=[[1]*len(worlds)+[-1],b+[0]]
     bounds=[]
+    diagnostics=[]
     for sign in (1,-1):
+        started=time.perf_counter()
         fit=linprog([sign*v for v in a]+[0],A_ub=A,b_ub=rhs,A_eq=eq,b_eq=[0,1],bounds=(0,None),method=method)
         bounds.append(float(sign*fit.fun) if fit.success else None)
-    return {'n':n,'base':base,'both':both,'conditional':both/base,'support':both/n,'lift':(both/base)/(sum(r['label']==crop for r in rows)/n),'bounds':bounds,'method':method,'note':'Partial marginal/pairwise LP bounds, not confidence intervals or extraterrestrial success. Apriori support/confidence constraints not yet integrated.'}
+        diagnostics.append({'seconds':time.perf_counter()-started,'status':int(fit.status),'message':str(fit.message),'iterations':int(fit.nit) if fit.nit is not None else None})
+    return {'n':n,'base':base,'both':both,'conditional':both/base,'support':both/n,'lift':(both/base)/(sum(r['label']==crop for r in rows)/n),'bounds':bounds,'diagnostics':diagnostics,'worlds':len(worlds),'inequalities':len(A),'method':method,'note':'Partial marginal/pairwise LP bounds, not confidence intervals or extraterrestrial success. Apriori support/confidence constraints not yet integrated.'}
 if __name__=='__main__':
     import json
     print(json.dumps(analyze('rice',{'ph':[7.2,8.2]}),indent=2))
