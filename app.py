@@ -15,6 +15,11 @@ class Handler(BaseHTTPRequestHandler):
         if not isinstance(body,bytes):body=json.dumps(body,allow_nan=False).encode()
         self.send_response(status);self.send_header('Content-Type',kind);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
     def do_GET(self):
+        from urllib.parse import urlsplit
+        self.path = urlsplit(self.path).path
+        if self.path == '/index.html': self.path = '/'
+        if self.path == '/favicon.ico':
+            self.send_response(204); self.end_headers(); return
         if self.path=='/health':self.respond({'status':'ok','model':'pot-level-cultivation-success-v2'})
         elif self.path=='/api/lettuce-evidence':self.respond(get_lettuce_evidence())
         elif self.path=='/lettuce-evidence.js':self.respond((ROOT/'lettuce-evidence.js').read_bytes(),'text/javascript; charset=utf-8')
