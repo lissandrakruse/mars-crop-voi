@@ -49,6 +49,20 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path=='/':self.respond((ROOT/'index.html').read_bytes(),'text/html; charset=utf-8')
         else:self.respond({'error':'Not found'},status=404)
     def do_POST(self):
+        if self.path == '/api/crop-solvers':
+            try:
+                from research.crop_conditional_lp import analyze
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=10000: raise ValueError('Invalid request size')
+                p=json.loads(self.rfile.read(size))
+                windows=p['windows']
+                if not isinstance(windows,dict) or not 1<=len(windows)<=4: raise ValueError('Select 1–4 variables')
+                results=[analyze(p['crop'],windows,m) for m in ('highs','highs-ds','highs-ipm')]
+                self.respond({'results':results})
+            except (ValueError,KeyError,TypeError,OverflowError) as e:
+                self.respond({'error':str(e)},status=400)
+            return
+
         if self.path not in ['/api/success','/api/scenario','/api/sweep','/api/transfer','/api/chemistry-comparison','/api/crop22-comparison','/api/lettuce-evidence']:self.respond({'error':'Not found'},status=404);return
         try:
             size=int(self.headers.get('Content-Length','0'))
