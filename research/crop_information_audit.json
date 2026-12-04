@@ -1,0 +1,99 @@
+{
+  "n": 2200,
+  "classes": 22,
+  "labelEntropyBits": 4.459431618637295,
+  "method": "Empirical plug-in mutual information; tertile bins except pH <6, 6–7.5, >7.5; descriptive in-sample, not causal, predictive validation or EVSI.",
+  "results": [
+    {
+      "field": "K",
+      "thresholds": [
+        23,
+        44
+      ],
+      "groupCounts": [
+        782,
+        694,
+        724
+      ],
+      "mutualInformationBits": 1.3107408869965678
+    },
+    {
+      "field": "humidity",
+      "thresholds": [
+        65.44340921,
+        84.96771717
+      ],
+      "groupCounts": [
+        734,
+        733,
+        733
+      ],
+      "mutualInformationBits": 1.2637515423187544
+    },
+    {
+      "field": "P",
+      "thresholds": [
+        37,
+        61
+      ],
+      "groupCounts": [
+        749,
+        733,
+        718
+      ],
+      "mutualInformationBits": 1.160193509247402
+    },
+    {
+      "field": "rainfall",
+      "thresholds": [
+        71.16331975,
+        110.9653137
+      ],
+      "groupCounts": [
+        734,
+        733,
+        733
+      ],
+      "mutualInformationBits": 1.064344647579559
+    },
+    {
+      "field": "N",
+      "thresholds": [
+        27,
+        69
+      ],
+      "groupCounts": [
+        771,
+        702,
+        727
+      ],
+      "mutualInformationBits": 0.935022096062021
+    },
+    {
+      "field": "temperature",
+      "thresholds": [
+        23.79746068,
+        27.552973600000005
+      ],
+      "groupCounts": [
+        734,
+        733,
+        733
+      ],
+      "mutualInformationBits": 0.7444175415597636
+    },
+    {
+      "field": "ph",
+      "thresholds": [
+        6,
+        7.5
+      ],
+      "groupCounts": [
+        573,
+        1442,
+        185
+      ],
+      "mutualInformationBits": 0.5209761834272717
+    }
+  ]
+}
